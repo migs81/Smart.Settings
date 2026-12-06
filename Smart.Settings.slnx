@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Smart.Settings/Smart.Settings.csproj" />
+  <Project Path="tests/Smart.Settings.UnitTests/Smart.Settings.UnitTests.csproj" />
+</Solution>
