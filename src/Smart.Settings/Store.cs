@@ -30,6 +30,10 @@ public sealed class Store<T> where T : ISettings, new()
     
     #region public methods
 
+    /// <summary>
+    /// Loads the settings from the configured storage file.
+    /// If the file does not exist, initializes the settings with a new instance.
+    /// </summary>
     public void Load()
     {
         var filepath = SettingsPath.GetDefaultPath(Settings.ApplicationName, Scope);
@@ -44,6 +48,10 @@ public sealed class Store<T> where T : ISettings, new()
         Current = JsonSerializer.Deserialize<T>(json, SettingsJson.Options) ?? new T();
     }
 
+    /// <summary>
+    /// Saves the current settings to the configured storage file.
+    /// Creates the storage directory if it does not exist.
+    /// </summary>
     public void Save()
     {
         var filepath = SettingsPath.GetDefaultPath(Settings.ApplicationName, Scope);
@@ -54,6 +62,9 @@ public sealed class Store<T> where T : ISettings, new()
         File.WriteAllText(filepath, json);
     }
     
+    /// <summary>
+    /// Resets the current settings to a new default instance and saves them to the storage file.
+    /// </summary>
     public void Reset()
     {
         Current = new T();

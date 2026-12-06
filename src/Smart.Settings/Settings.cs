@@ -18,6 +18,16 @@ public static class Settings
 
     #region public methods
 
+    /// <summary>
+    /// Initializes the settings system with the specified application name.
+    /// </summary>
+    /// <param name="applicationName">The name of the application used to determine the settings storage path.</param>
+    /// <exception cref="ArgumentException">
+    /// Thrown when <paramref name="applicationName"/> is null, empty, or consists only of whitespace.
+    /// </exception>
+    /// <exception cref="InvalidOperationException">
+    /// Thrown when the settings system has already been initialized with a different application name.
+    /// </exception>
     public static void Initialize(string applicationName)
     {
         if (string.IsNullOrWhiteSpace(applicationName))
