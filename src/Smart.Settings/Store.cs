@@ -2,58 +2,58 @@ using System.Text.Json;
 
 namespace Smart.Settings;
 
-public sealed class Store<T> where T : class, new()
+public sealed class Store<T> where T : ISettings, new()
 {
-    #region fields
-
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        WriteIndented = true,
-    };
-
-    private readonly string _filePath;
-
-    #endregion
-
     #region properties
-    
+
     public T Current { get; private set; } = new();
-    
+
+    public Scope Scope { get; }
+
     #endregion
 
     #region constructors
 
-    internal Store(string filePath)
+    internal Store(Scope scope)
     {
-        _filePath = filePath;
+        if (!Settings.IsInitialized)
+            throw new InvalidOperationException("Settings must be initialized first!");
+
+        if (!Enum.IsDefined(typeof(Scope), scope))
+            throw new ArgumentOutOfRangeException(nameof(scope));
+
+        Scope = scope;
         Load();
     }
 
     #endregion
-
+    
     #region public methods
 
     public void Load()
     {
-        if (!File.Exists(_filePath))
+        var filepath = SettingsPath.GetDefaultPath(Settings.ApplicationName, Scope);
+
+        if (!File.Exists(filepath))
         {
             Current = new T();
             return;
         }
 
-        var json = File.ReadAllText(_filePath);
-        Current = JsonSerializer.Deserialize<T>(json, JsonOptions) ?? new T();
+        var json = File.ReadAllText(filepath);
+        Current = JsonSerializer.Deserialize<T>(json, SettingsJson.Options) ?? new T();
     }
 
     public void Save()
     {
-        var directory = Path.GetDirectoryName(_filePath)!;
-        Directory.CreateDirectory(directory);
+        var filepath = SettingsPath.GetDefaultPath(Settings.ApplicationName, Scope);
+        var directory = Path.GetDirectoryName(filepath);
+        Directory.CreateDirectory(directory!);
 
-        var json = JsonSerializer.Serialize(Current, JsonOptions);
-        File.WriteAllText(_filePath, json);
+        var json = JsonSerializer.Serialize(Current, SettingsJson.Options);
+        File.WriteAllText(filepath, json);
     }
-
+    
     public void Reset()
     {
         Current = new T();

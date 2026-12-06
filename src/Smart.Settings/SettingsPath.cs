@@ -1,8 +1,8 @@
 namespace Smart.Settings;
 
-public static class SettingsPath
+internal static class SettingsPath
 {
-    public static string GetDefaultPath(string applicationName, Scope scope = Scope.User)
+    public static string GetDefaultPath(string applicationName, Scope scope)
     {
         if (string.IsNullOrWhiteSpace(applicationName))
             throw new ArgumentException("Value cannot be null or whitespace.", nameof(applicationName));
@@ -14,7 +14,6 @@ public static class SettingsPath
             _ => throw new ArgumentOutOfRangeException(nameof(scope))
         };
 
-        var directory = Path.Combine(Environment.GetFolderPath(specialFolder), applicationName);
-        return Path.Combine(directory, "settings.json");
+        return Path.Combine(Environment.GetFolderPath(specialFolder), applicationName,  "settings.json");
     }
 }
