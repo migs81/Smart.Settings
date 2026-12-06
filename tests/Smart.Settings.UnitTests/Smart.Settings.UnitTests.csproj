@@ -24,4 +24,8 @@
         <Using Include="Xunit"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\..\src\Smart.Settings\Smart.Settings.csproj" />
+    </ItemGroup>
+
 </Project>
