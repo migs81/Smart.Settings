@@ -1,6 +1,4 @@
-﻿using SmartSettings = Smart.Settings.Core.Settings;
-
-namespace Smart.Settings.UnitTests;
+﻿namespace Smart.Settings.UnitTests;
 
 [Collection("Settings")]
 public class SettingsInitializationTests
@@ -11,36 +9,36 @@ public class SettingsInitializationTests
     public void Initialize_WithValidName_InitializesSettings()
     {
         // assert
-        Assert.True(SmartSettings.IsInitialized);
-        Assert.Equal(ApplicationName, SmartSettings.ApplicationName);
+        Assert.True(SettingsManager.IsInitialized);
+        Assert.Equal(ApplicationName, SettingsManager.ApplicationName);
     }
 
     [Fact]
     public void Initialize_WithNullName_ThrowsArgumentException()
     {
         // assert
-        Assert.Throws<ArgumentException>(() => SmartSettings.Initialize(null!));
+        Assert.Throws<ArgumentException>(() => SettingsManager.Initialize(null!));
     }
 
     [Fact]
     public void Initialize_WithEmptyName_ThrowsArgumentException()
     {
         // assert
-        Assert.Throws<ArgumentException>(() => SmartSettings.Initialize(""));
+        Assert.Throws<ArgumentException>(() => SettingsManager.Initialize(""));
     }
 
     [Fact]
     public void Initialize_WithWhitespaceName_ThrowsArgumentException()
     {
         // assert
-        Assert.Throws<ArgumentException>(() => SmartSettings.Initialize("   "));
+        Assert.Throws<ArgumentException>(() => SettingsManager.Initialize("   "));
     }
 
     [Fact]
     public void Initialize_WithSameName_DoesNotThrow()
     {
         // act
-        var exception = Record.Exception(() => SmartSettings.Initialize(ApplicationName));
+        var exception = Record.Exception(() => SettingsManager.Initialize(ApplicationName));
 
         // assert
         Assert.Null(exception);
@@ -50,7 +48,7 @@ public class SettingsInitializationTests
     public void Initialize_WithDifferentName_ThrowsInvalidOperationException()
     {
         // assert
-        Assert.Throws<InvalidOperationException>(() => SmartSettings.Initialize("DifferentApplication"));
+        Assert.Throws<InvalidOperationException>(() => SettingsManager.Initialize("DifferentApplication"));
     }
 }
 
@@ -63,6 +61,6 @@ public class SettingsFixture
 {
     public SettingsFixture()
     {
-        SmartSettings.Initialize("Smart.Settings.UnitTests");
+        SettingsManager.Initialize("Smart.Settings.UnitTests");
     }
 }

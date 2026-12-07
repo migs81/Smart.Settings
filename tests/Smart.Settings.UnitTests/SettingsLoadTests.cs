@@ -1,10 +1,8 @@
 using System.Text.Json;
-using Smart.Settings.Core;
-using SmartSettings = Smart.Settings.Core.Settings;
 
 namespace Smart.Settings.UnitTests;
 
-public class TestSettings : ISettings
+public class TestSettingsManager : ISettings
 {
     public string Name { get; set; } = "Default";
     public bool Enabled { get; set; } = true;
@@ -14,13 +12,13 @@ public class TestSettings : ISettings
 public class SettingsLoadTests
 {
     private const string ApplicationName = "Smart.Settings.UnitTests";
-    private readonly Store<TestSettings> _store;
+    private readonly Store<TestSettingsManager> _store;
     private readonly string _filepath;
 
     public SettingsLoadTests()
     {
-        SmartSettings.Initialize(ApplicationName);
-        _store = Settings<TestSettings>.User;
+        SettingsManager.Initialize(ApplicationName);
+        _store = Settings<TestSettingsManager>.User;
 
         var directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), 
             ApplicationName);
@@ -28,9 +26,9 @@ public class SettingsLoadTests
         _filepath = Path.Combine(directory, "settings.json");
     }
     
-    private void WriteSettings(TestSettings settings)
+    private void WriteSettings(TestSettingsManager settingsManager)
     {
-        var json = JsonSerializer.Serialize(settings);
+        var json = JsonSerializer.Serialize(settingsManager);
         WriteJson(json);
     }
 
@@ -50,7 +48,7 @@ public class SettingsLoadTests
     public void Load_WithExistingFile_ShouldLoadSettings()
     {
         // arrange
-        var expected = new TestSettings
+        var expected = new TestSettingsManager
         {
             Name = "Test",
             Enabled = false
@@ -121,7 +119,7 @@ public class SettingsLoadTests
     public void Load_WhenCalled_ShouldOverwriteCurrentValues()
     {
         // arrange
-        WriteSettings(new TestSettings
+        WriteSettings(new TestSettingsManager
         {
             Name = "Loaded",
             Enabled = false

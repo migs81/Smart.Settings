@@ -1,6 +1,5 @@
 using System.Text.Json;
-using Smart.Settings.Core;
-using SmartSettings = Smart.Settings.Core.Settings;
+using Smart.Settings;
 
 namespace Smart.Settings.UnitTests;
 
@@ -8,15 +7,14 @@ namespace Smart.Settings.UnitTests;
 public class SettingsSaveTests
 {
     private const string ApplicationName = "Smart.Settings.UnitTests";
-    private readonly Store<TestSettings> _store;
+    private readonly Store<TestSettingsManager> _store;
     private readonly string _directory;
     private readonly string _filepath;
 
     public SettingsSaveTests()
     {
-        SmartSettings.Initialize(ApplicationName);
-
-        _store = Settings<TestSettings>.User;
+        SettingsManager.Initialize(ApplicationName);
+        _store = Settings<TestSettingsManager>.User;
 
         _directory = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
@@ -76,7 +74,7 @@ public class SettingsSaveTests
 
         // assert
         var json = File.ReadAllText(_filepath);
-        var settings = JsonSerializer.Deserialize<TestSettings>(json);
+        var settings = JsonSerializer.Deserialize<TestSettingsManager>(json);
 
         Assert.NotNull(settings);
         Assert.Equal("Saved", settings.Name);
@@ -98,7 +96,7 @@ public class SettingsSaveTests
 
         // assert
         var json = File.ReadAllText(_filepath);
-        var settings = JsonSerializer.Deserialize<TestSettings>(json);
+        var settings = JsonSerializer.Deserialize<TestSettingsManager>(json);
 
         Assert.NotNull(settings);
         Assert.Equal("New", settings.Name);

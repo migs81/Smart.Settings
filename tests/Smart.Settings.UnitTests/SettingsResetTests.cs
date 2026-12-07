@@ -1,6 +1,4 @@
 using System.Text.Json;
-using Smart.Settings.Core;
-using SmartSettings = Smart.Settings.Core.Settings;
 
 namespace Smart.Settings.UnitTests;
 
@@ -8,13 +6,13 @@ namespace Smart.Settings.UnitTests;
 public class SettingsResetTests
 {
     private const string ApplicationName = "Smart.Settings.UnitTests";
-    private readonly Store<TestSettings> _store;
+    private readonly Store<TestSettingsManager> _store;
     private readonly string _filepath;
 
     public SettingsResetTests()
     {
-        SmartSettings.Initialize(ApplicationName);
-        _store = Settings<TestSettings>.User;
+        SettingsManager.Initialize(ApplicationName);
+        _store = Settings<TestSettingsManager>.User;
 
         var directory = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
@@ -50,7 +48,7 @@ public class SettingsResetTests
 
         // assert
         var json = File.ReadAllText(_filepath);
-        var settings = JsonSerializer.Deserialize<TestSettings>(json);
+        var settings = JsonSerializer.Deserialize<TestSettingsManager>(json);
 
         Assert.NotNull(settings);
         Assert.Equal("Default", settings.Name);
