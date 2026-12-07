@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Smart.Settings;
+namespace Smart.Settings.Core;
 
 public sealed class Store<T> where T : ISettings, new()
 {
@@ -16,7 +16,7 @@ public sealed class Store<T> where T : ISettings, new()
 
     internal Store(Scope scope)
     {
-        if (!Settings.IsInitialized)
+        if (!Core.Settings.IsInitialized)
             throw new InvalidOperationException("Settings must be initialized first!");
 
         if (!Enum.IsDefined(typeof(Scope), scope))
@@ -36,7 +36,7 @@ public sealed class Store<T> where T : ISettings, new()
     /// </summary>
     public void Load()
     {
-        var filepath = SettingsPath.GetDefaultPath(Settings.ApplicationName, Scope);
+        var filepath = SettingsPath.GetDefaultPath(Core.Settings.ApplicationName, Scope);
 
         if (!File.Exists(filepath))
         {
@@ -54,7 +54,7 @@ public sealed class Store<T> where T : ISettings, new()
     /// </summary>
     public void Save()
     {
-        var filepath = SettingsPath.GetDefaultPath(Settings.ApplicationName, Scope);
+        var filepath = SettingsPath.GetDefaultPath(Core.Settings.ApplicationName, Scope);
         var directory = Path.GetDirectoryName(filepath);
         Directory.CreateDirectory(directory!);
 

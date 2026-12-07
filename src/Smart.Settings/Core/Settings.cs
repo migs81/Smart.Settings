@@ -1,4 +1,4 @@
-﻿namespace Smart.Settings;
+﻿namespace Smart.Settings.Core;
 
 public static class Settings
 {
