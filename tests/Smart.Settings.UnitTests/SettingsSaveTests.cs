@@ -1,4 +1,6 @@
 using System.Text.Json;
+using Smart.Settings.Core;
+using SmartSettings = Smart.Settings.Core.Settings;
 
 namespace Smart.Settings.UnitTests;
 
@@ -12,7 +14,7 @@ public class SettingsSaveTests
 
     public SettingsSaveTests()
     {
-        Settings.Initialize(ApplicationName);
+        SmartSettings.Initialize(ApplicationName);
 
         _store = Settings<TestSettings>.User;
 

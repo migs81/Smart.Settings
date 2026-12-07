@@ -1,4 +1,6 @@
 using System.Text.Json;
+using Smart.Settings.Core;
+using SmartSettings = Smart.Settings.Core.Settings;
 
 namespace Smart.Settings.UnitTests;
 
@@ -17,7 +19,7 @@ public class SettingsLoadTests
 
     public SettingsLoadTests()
     {
-        Settings.Initialize(ApplicationName);
+        SmartSettings.Initialize(ApplicationName);
         _store = Settings<TestSettings>.User;
 
         var directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), 
