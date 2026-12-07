@@ -1,4 +1,4 @@
-namespace Smart.Settings.Core;
+namespace Smart.Settings;
 
 public enum Scope
 {

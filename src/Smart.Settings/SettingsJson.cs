@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Smart.Settings.Core;
+namespace Smart.Settings;
 
 internal static class SettingsJson
 {
