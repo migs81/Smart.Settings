@@ -41,7 +41,7 @@ public class AppSettings : ISettings
 Initialize the settings system with the application name:
 
 ```csharp
-Settings.Initialize("MyApplication");
+SettingsManager.Initialize("MyApplication");
 ```
 
 Access User or Machine settings:
