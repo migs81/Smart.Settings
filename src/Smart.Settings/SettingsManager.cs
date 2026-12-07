@@ -6,48 +6,50 @@ public static class SettingsManager
 
     private static readonly object SyncRoot = new();
 
-    #endregion
-    
-    #region properties
+    private static readonly HashSet<(string ApplicationName, Scope Scope)> RegisteredSettings = [];
 
-    public static string ApplicationName { get; private set; } = "";
-    
-    public static bool IsInitialized { get; private set; }
-    
     #endregion
 
     #region public methods
 
     /// <summary>
-    /// Initializes the settings system with the specified application name.
+    /// Registers and initializes settings for the specified application and scope.
     /// </summary>
-    /// <param name="applicationName">The name of the application used to determine the settings storage path.</param>
+    /// <typeparam name="TSettings">The settings model type.</typeparam>
+    /// <param name="applicationName">The application name used to determine the storage path.</param>
+    /// <param name="scope">The storage scope (user or machine).</param>
+    /// <returns>The initialized settings instance.</returns>
     /// <exception cref="ArgumentException">
-    /// Thrown when <paramref name="applicationName"/> is null, empty, or consists only of whitespace.
+    /// The application name is null, empty, whitespace, or contains invalid characters.
+    /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// The specified scope is not valid.
     /// </exception>
     /// <exception cref="InvalidOperationException">
-    /// Thrown when the settings system has already been initialized with a different application name.
+    /// Settings for the specified application name and scope have already been registered.
     /// </exception>
-    public static void Initialize(string applicationName)
+    public static Settings<TSettings> Register<TSettings>(string applicationName, Scope scope) 
+        where TSettings : ISettings, new()
     {
-        if (string.IsNullOrWhiteSpace(applicationName))
-            throw new ArgumentException(
-                "Application name cannot be null or whitespace.",
-                nameof(applicationName));
+        if (!Enum.IsDefined(typeof(Scope), scope))
+            throw new ArgumentOutOfRangeException(nameof(scope));
+        
+        // validate application name
+        applicationName = SettingsPath.ValidateApplicationName(applicationName);
 
         lock (SyncRoot)
         {
-            if (IsInitialized)
-            {
-                if (ApplicationName == applicationName)
-                    return;
+            var key = (applicationName, scope);
 
+            if (RegisteredSettings.Contains(key))
                 throw new InvalidOperationException(
-                    "Settings have already been initialized with a different application name.");
-            }
-            
-            ApplicationName = applicationName;
-            IsInitialized = true;
+                    $"Settings for '{applicationName}' and scope '{scope}' are already registered.");
+
+            var settings = new Settings<TSettings>(applicationName, scope);
+
+            RegisteredSettings.Add(key);
+
+            return settings;
         }
     }
 

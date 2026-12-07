@@ -8,10 +8,11 @@ A lightweight .NET library for managing strongly typed application settings with
 
 - Strongly typed settings through `ISettings`
 - Separate User and Machine scopes
+- Centralized settings registration
+- Prevents duplicate registrations for the same application and scope
 - JSON-based storage using `System.Text.Json`
-- Automatic loading and saving of settings
 - Reset settings to their default values
-- Lazy initialization of settings stores
+- Exposes the settings file path
 - Minimal dependencies
 
 ## 🛠️ Prerequisites
@@ -28,7 +29,7 @@ dotnet build
 
 ## 🚀 Usage
 
-Define a settings model implementing the interface `ISettings`:
+Define a settings model implementing `ISettings`:
 
 ```csharp
 public class AppSettings : ISettings
@@ -38,42 +39,41 @@ public class AppSettings : ISettings
 }
 ```
 
-Initialize the settings system with the application name:
+Register the settings with an application name and scope:
 
 ```csharp
-SettingsManager.Initialize("MyApplication");
+var userSettings = SettingsManager.Register<AppSettings>(
+    "MyApplication",
+    Scope.User);
 ```
 
-Access User or Machine settings:
+Access and modify the settings:
 
 ```csharp
-var settings = Settings<AppSettings>.User;
-
 // Modify settings
-settings.Current.Theme = "Dark";
+userSettings.Values.Theme = "Dark";
 
 // Save settings
-settings.Save();
+userSettings.Save();
 
 // Reload settings
-settings.Load();
+userSettings.Load();
 
-// Reset settings
-settings.Reset();
+// Reset settings to default values
+userSettings.Reset();
 ```
 
-or like:
-```csharp
-Settings<AppSettings>.User.Load();
-Settings<AppSettings>.User.Current.Theme = "Dark";
-settings.Save();
-```
+### Machine Settings
 
-Machine settings can be accessed in the same way:
+Machine settings can be registered in the same way:
 
 ```csharp
-var settings = Settings<AppSettings>.Machine;
+var machineSettings = SettingsManager.Register<AppSettings>(
+    "MyApplication",
+    Scope.Machine);
 ```
+
+User and Machine settings can use the same application name but are stored separately.
 
 ## 📂 Project Structure
 
