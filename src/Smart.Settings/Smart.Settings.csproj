@@ -5,7 +5,17 @@
         <LangVersion>default</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+
+        <PackageId>Smart.Settings</PackageId>
         <Version>1.0.0</Version>
+        <Authors>Migs81</Authors>
+        <Description>A lightweight .NET library for managing application settings.</Description>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageProjectUrl>https://github.com/migs81/Smart.Settings</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/migs81/Smart.Settings</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageTags>settings;configuration;json</PackageTags>
+        <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     </PropertyGroup>
 
     <ItemGroup>
